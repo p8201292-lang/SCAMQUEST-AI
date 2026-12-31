@@ -21,12 +21,19 @@ class EvidenceItem(BaseModel):
     source: str
     url: Optional[str] = None
     publication_date: Optional[str] = None
+
     verification_status: Literal[
         "Verified",
         "Unverified",
         "Contradictory",
         "Insufficient Evidence"
     ] = "Unverified"
+
+
+class RiskExplanation(BaseModel):
+    warning_sign: str
+    explanation: str
+    status: str
 
 
 class ScamAnalysisResponse(BaseModel):
@@ -46,6 +53,10 @@ class ScamAnalysisResponse(BaseModel):
     summary: str
 
     warning_signs: list[str] = Field(
+        default_factory=list
+    )
+
+    explanations: list[RiskExplanation] = Field(
         default_factory=list
     )
 
